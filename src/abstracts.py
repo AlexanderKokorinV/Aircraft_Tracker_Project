@@ -13,8 +13,8 @@ class BaseAPI(ABC):
 
 
     @abstractmethod
-    def connect(self) -> bool:
-        """Метод для проверки доступности API"""
+    def _connect(self) -> bool:
+        """Приватный метод для проверки доступности API"""
         pass
 
     @abstractmethod

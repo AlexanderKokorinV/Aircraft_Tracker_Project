@@ -8,21 +8,30 @@ class JSONConnector(BaseStorage):
 
     def __init__(self, file_path: str = "data/aircrafts.json") -> None:
         """Конструктор для работы с JSON-файлами"""
-        self.file_path = file_path
-        # Создаем папку и файл, если их нет
-        os.makedirs(os.path.dirname(self.file_path), exist_ok=True)
-        if not os.path.exists(self.file_path):
-            with open(self.file_path, 'w', encoding='utf-8') as f:
-                json.dump([], f)
+        self.__file_path = file_path # Приватный атрибут со значением по умолчанию
+
+        # Создаем директорию, если ее нет
+        directory = os.path.dirname(self.__file_path)
+        if directory:
+            os.makedirs(directory, exist_ok=True)
+
+        # Инициализируем файл, если его нет
+        if not os.path.exists(self.__file_path):
+            self._save_all([])
+
+    @property
+    def file_path(self) -> str:
+        """Геттер для безопасного получения пути к файлу"""
+        return self.__file_path
 
     def _load_all(self) -> List[Dict[str, Any]]:
         """Метод для чтения данных из файла JSON"""
-        with open(self.file_path, 'r', encoding='utf-8') as f:
+        with open(self.__file_path, 'r', encoding='utf-8') as f:
             return json.load(f)
 
     def _save_all(self, data: List[Dict[str, Any]]) -> None:
         """Метод для записи данных в файл JSON"""
-        with open(self.file_path, 'w', encoding='utf-8') as f:
+        with open(self.__file_path, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=4, ensure_ascii=False)
 
     def add_aircraft(self, aircraft_data: Dict[str, Any]) -> None:

@@ -11,8 +11,8 @@ class OpenSkyAPI(BaseAPI):
         super().__init__("https://opensky-network.org/api/states/all?")
 
 
-    def connect(self) -> bool:
-        """Метод для проверки доступности API"""
+    def _connect(self) -> bool:
+        """Приватный метод для проверки доступности API"""
         try:
             response = requests.get("https://opensky-network.org/api/states/all?", timeout = 5)
             return response.status_code == 200

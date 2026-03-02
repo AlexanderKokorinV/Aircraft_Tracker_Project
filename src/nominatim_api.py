@@ -13,8 +13,8 @@ class NominatimAPI(BaseAPI):
         super().__init__("https://nominatim.openstreetmap.org/search")
 
 
-    def connect(self) -> bool:
-        """Метод для проверки доступности API"""
+    def _connect(self) -> bool:
+        """Приватный метод для проверки доступности API"""
         try:
             response = requests.get("https://nominatim.openstreetmap.org/search", timeout = 5)
             return response.status_code == 200

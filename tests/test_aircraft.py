@@ -10,16 +10,16 @@ def test_aircraft_invalid_data() -> None:
 
 
 def test_aircraft_negative_values() -> None:
-    """Проверка вызова ValueError при отрицательных числах"""
+    """Проверка вызова ValueError и TypeError"""
     with pytest.raises(ValueError) as e_info:
         Aircraft("4b1812", "SWR", "CH", -10.0, 5000.0)
 
     assert str(e_info.value) == "Скорость должна быть положительным числом"
 
-    with pytest.raises(ValueError) as e_info:
-        Aircraft("4b1812", "SWR", "CH", 200.0, -100.0)
+    with pytest.raises(TypeError) as e_info:
+        Aircraft("4b1812", "SWR", "CH", 200.0, "высота")
 
-    assert str(e_info.value) == "Высота должна быть положительным числом"
+    assert str(e_info.value) == "Высота должна быть числом"
 
 
 def test_aircraft_speed_comparison(plane_fast_high: Aircraft, plane_slow_low: Aircraft) -> None:

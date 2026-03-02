@@ -6,7 +6,7 @@ def test_opensky_connect_success(mock_get: MagicMock, opensky_api: OpenSkyAPI) -
     """Тест успешного подключения к OpenSky"""
     mock_get.return_value.status_code = 200
 
-    assert opensky_api.connect() is True
+    assert opensky_api._connect() is True
 
 
 @patch("requests.get")
