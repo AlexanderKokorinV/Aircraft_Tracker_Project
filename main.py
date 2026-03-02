@@ -2,7 +2,6 @@ from src.nominatim_api import NominatimAPI
 from src.opensky_api import OpenSkyAPI
 from src.aircraft import Aircraft
 from src.json_connect import JSONConnector
-import time
 
 
 def main() -> None:
@@ -15,7 +14,7 @@ def main() -> None:
 
     print("Добро пожаловать в Flight Tracker!")
 
-    country = input("Введите название страны на английском (например, France): ").strip()
+    country = input("Введите название страны на английском (например, Canada): ").strip()
 
     try:
         # 1. Получаем координаты через Nominatim API
@@ -61,7 +60,7 @@ def main() -> None:
 
             elif choice == "2":
                 search_country = input("Введите страну регистрации для фильтрации: ").strip()
-                filtered = [p for p in aircrafts if p.origin_country.lower() == search_country.lower()]
+                filtered = [p for p in aircrafts if p.reg_country.lower() == search_country.lower()]
                 print(f"\nНайдено бортов из {search_country}: {len(filtered)}")
                 for plane in filtered:
                     print(plane)

@@ -30,8 +30,8 @@ class Aircraft:
             raise ValueError("Страна должна быть непустой строкой")
         if not isinstance(vel, (int, float)) or vel < 0:
             raise ValueError("Скорость должна быть положительным числом")
-        if not isinstance(alt, (int, float)) or alt < 0:
-            raise ValueError("Высота должна быть положительным числом")
+        if not isinstance(alt, (int, float)):
+            raise TypeError("Высота должна быть числом")
 
     def __str__(self) -> str:
         """Метод для строкового представления информации о самолете"""
