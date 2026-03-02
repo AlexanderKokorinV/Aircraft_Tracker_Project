@@ -1,23 +1,25 @@
 from typing import Any
 
+
 class Aircraft:
     """Класс для представления информации о самолетах"""
 
     # Определяем фиксированный набор атрибутов
     __slots__ = ("__aircraft_id", "__aircraft_name", "__reg_country", "__velocity", "__altitude")
 
-    def __init__(self, aircraft_id: str, aircraft_name: str, reg_country: str, velocity: float, altitude: float) -> None:
+    def __init__(
+        self, aircraft_id: str, aircraft_name: str, reg_country: str, velocity: float, altitude: float
+    ) -> None:
         """Конструктор для представления информации о самолетах"""
 
         # Валидация данных при инициализации
         self.__validate(aircraft_id, aircraft_name, reg_country, velocity, altitude)
 
-        self.__aircraft_id = aircraft_id # ICAO24 — уникальный идентификатор борта
-        self.__aircraft_name = aircraft_name # Callsign — позывной рейса
-        self.__reg_country = reg_country # Страна регистрации ВС
-        self.__velocity = velocity # горизонтальная скорость (м/с)
-        self.__altitude = altitude # геометрическая высота (м)
-
+        self.__aircraft_id = aircraft_id  # ICAO24 — уникальный идентификатор борта
+        self.__aircraft_name = aircraft_name  # Callsign — позывной рейса
+        self.__reg_country = reg_country  # Страна регистрации ВС
+        self.__velocity = velocity  # горизонтальная скорость (м/с)
+        self.__altitude = altitude  # геометрическая высота (м)
 
     def __validate(self, id: Any, name: Any, country: Any, vel: Any, alt: Any) -> None:
         """Приватный метод для проверки (валидации) типов входных данных"""

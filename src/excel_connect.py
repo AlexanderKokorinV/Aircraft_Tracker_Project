@@ -1,5 +1,7 @@
+from typing import Any, Dict, List
+
 from src.abstracts import BaseStorage
-from typing import List, Dict, Any
+
 
 class ExcelConnector(BaseStorage):
     """Класс-коннектор для работы с таблицами Excel"""

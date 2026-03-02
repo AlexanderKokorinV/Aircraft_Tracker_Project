@@ -1,5 +1,6 @@
+from unittest.mock import MagicMock, patch
+
 import pytest
-from unittest.mock import patch, MagicMock
 
 from src.nominatim_api import NominatimAPI
 
@@ -29,7 +30,3 @@ def test_nominatim_get_data_not_found(mock_get: MagicMock, nominatim_api: Nomina
 
     with pytest.raises(ValueError, match="Страна 'Strana' не найдена"):
         nominatim_api.get_data("Strana")
-
-
-
-

@@ -1,7 +1,7 @@
-from src.nominatim_api import NominatimAPI
-from src.opensky_api import OpenSkyAPI
 from src.aircraft import Aircraft
 from src.json_connect import JSONConnector
+from src.nominatim_api import NominatimAPI
+from src.opensky_api import OpenSkyAPI
 
 
 def main() -> None:
@@ -33,13 +33,15 @@ def main() -> None:
         aircrafts = []
         for s in raw_states:
             # Индексы согласно API OpenSky: 0-aircraft_id, 1-aircraft_name, 2-country, 7-altitude, 9-velocity
-            aircrafts.append(Aircraft(
-                aircraft_id=str(s[0]),
-                aircraft_name=str(s[1] or "N/A"),
-                reg_country=str(s[2]),
-                velocity=float(s[9] or 0.0),
-                altitude=float(s[7] or 0.0)
-            ))
+            aircrafts.append(
+                Aircraft(
+                    aircraft_id=str(s[0]),
+                    aircraft_name=str(s[1] or "N/A"),
+                    reg_country=str(s[2]),
+                    velocity=float(s[9] or 0.0),
+                    altitude=float(s[7] or 0.0),
+                )
+            )
 
         while True:
             print("\nМеню пользователя")
@@ -68,13 +70,15 @@ def main() -> None:
             elif choice == "3":
                 for p in aircrafts:
                     # Преобразуем объект в словарь для сохранения
-                    storage.add_aircraft({
-                        "aircraft_id": p.aircraft_id,
-                        "aircraft_name": p.aircraft_name,
-                        "reg_country": p.reg_country,
-                        "velocity": p.velocity,
-                        "altitude": p.altitude
-                    })
+                    storage.add_aircraft(
+                        {
+                            "aircraft_id": p.aircraft_id,
+                            "aircraft_name": p.aircraft_name,
+                            "reg_country": p.reg_country,
+                            "velocity": p.velocity,
+                            "altitude": p.altitude,
+                        }
+                    )
                 print(f"Данные успешно сохранены в {storage.file_path}")
 
             elif choice == "4":

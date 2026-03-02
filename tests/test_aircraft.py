@@ -28,6 +28,7 @@ def test_aircraft_speed_comparison(plane_fast_high: Aircraft, plane_slow_low: Ai
     assert plane_slow_low < plane_fast_high
     assert not (plane_slow_low > plane_fast_high)
 
+
 def test_aircraft_comparison_type_error(plane_fast_high: Aircraft) -> None:
     """Проверка, что нельзя сравнивать самолет с другими типами"""
     with pytest.raises(TypeError):
@@ -38,7 +39,6 @@ def test_aircraft_altitude_comparison(plane_fast_high: Aircraft, plane_slow_low:
     """Тест метода is_higher_than"""
     assert plane_fast_high.is_higher_than(plane_slow_low) is True
     assert plane_slow_low.is_higher_than(plane_fast_high) is False
-
 
 
 def test_aircraft_slots() -> None:

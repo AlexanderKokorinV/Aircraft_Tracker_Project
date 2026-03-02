@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Any, List, Dict
+from typing import Any, Dict, List
 
 
 class BaseAPI(ABC):
@@ -10,7 +10,6 @@ class BaseAPI(ABC):
         """Конструктор для классов, работающих с API"""
         self.url = url
         self.headers = {"User-Agent": "test-app"}
-
 
     @abstractmethod
     def _connect(self) -> bool:

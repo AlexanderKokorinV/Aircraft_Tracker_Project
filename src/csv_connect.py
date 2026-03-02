@@ -1,6 +1,6 @@
-from src.abstracts import BaseStorage
-from typing import List, Dict, Any
+from typing import Any, Dict, List
 
+from src.abstracts import BaseStorage
 
 
 class CSVConnector(BaseStorage):

@@ -1,5 +1,7 @@
+from typing import Any, Dict, List
+
 from src.abstracts import BaseStorage
-from typing import Dict, List, Any
+
 
 class TXTConnector(BaseStorage):
     """Класс-коннектор для работы с простыми текстовыми файлами (Заглушка)"""
