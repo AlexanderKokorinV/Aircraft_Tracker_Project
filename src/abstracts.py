@@ -12,7 +12,7 @@ class BaseAPI(ABC):
         self.headers = {"User-Agent": "test-app"}
 
     @abstractmethod
-    def _connect(self) -> bool:
+    def connect(self) -> bool:
         """Приватный метод для проверки доступности API"""
         pass
 
